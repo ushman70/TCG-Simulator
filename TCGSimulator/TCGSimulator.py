@@ -343,6 +343,9 @@ if __name__ == "__main__":
     cust_max = int(cust_max_in)
     salary_in = input("Salary for the month?")
     salary = int(salary_in)
+    online_mode = input("Online mode only?(y/n)")
+    online_bool = True if online_mode == "y" else False
+
 
     #budget allocation for percentage_arr, which dictates how much of the budget is 
     #split for each tcg, it does not need to add up to 100.
@@ -482,8 +485,10 @@ if __name__ == "__main__":
         print(f"Money earned:",{profit})
         #add the profit to our current budget
         budget += profit
+
         #rent money
-        budget -= rent
+        if not online_bool:
+            budget -= rent
        
         #collection salary
         budget -= salary
