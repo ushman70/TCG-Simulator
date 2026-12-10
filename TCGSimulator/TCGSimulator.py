@@ -576,6 +576,8 @@ if __name__ == "__main__":
             gundam_booster_pack_divide = int(gundam_booster_pack_divide_in) / 100
             ygo_booster_pack_divide = int(ygo_booster_pack_divide_in)/ 100
 
+            percentage_arr = [pokemon_alloc,gundam_alloc,digimon_alloc,ygo_alloc]
+
 
 
 
