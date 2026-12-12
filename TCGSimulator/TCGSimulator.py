@@ -482,7 +482,9 @@ if __name__ == "__main__":
     digimon_alloc = (digimon_alloc_in / 100)
     ygo_alloc = (ygo_alloc_in / 100)
 
-    rent = input_validation_int("Enter your rent: ")
+    rent = 0
+    if not online_bool:
+      rent = input_validation_int("Enter your rent: ")
 
     digimon_booster_box_divide_in = input_validation_percentage("% of booster boxes you want to sell for Digimon? ")
     pokemon_booster_box_divide_in = input_validation_percentage("% of booster boxes you want to sell for Pokemon? ")
@@ -672,6 +674,15 @@ if __name__ == "__main__":
 
         if changes == True:
             salary = input_validation_int("Salary for the month? ")
+
+            # Option to switch to online-only mode or in-person mode.
+            online_bool = input_validation_bool("Online mode only? (y/n): ")
+            
+            if not online_bool:
+                rent = input_validation_int("Enter your rent: ")
+            
+            else:
+                rent = 0
 
             while True:
                 cust_min = input_validation_int("Minimum amount of customers per month? ")
